@@ -1,0 +1,9 @@
+# Phase 2 agent environment only; Python 3.13.16, Windows x86_64.
+# Keep requirements.lock and the forensic environments unchanged.
+ollama==0.6.3
+langgraph==1.2.18
+chromadb==1.5.9
+onnxruntime==1.31.1
+# Match the established wire-contract/client versions without importing the core.
+pydantic==2.13.3
+httpx==0.28.1

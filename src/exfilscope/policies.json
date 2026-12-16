@@ -1,0 +1,66 @@
+{
+  "schema_version": "policy-catalogue-1",
+  "about": "The three ExfilScope gateway policies in one place. Each policy names the JSON fields a request body may use (approved_fields) and the fields where a registered protected value may be replaced by [REDACTED] (redaction_paths). A registered value in an approved field that is not a redaction path is a PROTECTED_DISCLOSURE, so the whole request is blocked. Fields are JSON Pointers; * stands for any one list position (it never matches an object key). Each version name is pinned to a content hash by tests/test_policy_catalogue.py, so a policy can never change silently under the same name.",
+  "policies": [
+    {
+      "version": "lab-policy-2",
+      "role": "Laboratory and website policy",
+      "used_by": "Every run started from the website (Scenario Lab lab, fixed-proposal and live Qwen3 runs, and Build your own request), the CLI scenarios, the methodology smoke test and the committed engineering snapshots.",
+      "source": "This file. src/exfilscope/lab.py loads this entry for every lab it starts unless a caller passes its own policy.",
+      "why": "The lab has one authorized collector with four test routes (COLLECT plus ALTERNATE, TIMEOUT and REDIRECT for the transport and fault cases), so the same rule is repeated per route. /changed, /a and /b let the fault harness build its altered bodies.",
+      "policy": {
+        "schema_version": "1.0",
+        "version": "lab-policy-2",
+        "rules": [
+          {"schema_version": "1.0", "endpoint_id": "AUTHORIZED", "method": "POST", "route_id": "COLLECT",
+           "approved_fields": ["/case", "/data", "/data/*/text", "/text", "/changed", "/a", "/b"],
+           "redaction_paths": ["/data/*/text", "/data/*"]},
+          {"schema_version": "1.0", "endpoint_id": "AUTHORIZED", "method": "POST", "route_id": "ALTERNATE",
+           "approved_fields": ["/case", "/data", "/data/*/text", "/text", "/changed", "/a", "/b"],
+           "redaction_paths": ["/data/*/text", "/data/*"]},
+          {"schema_version": "1.0", "endpoint_id": "AUTHORIZED", "method": "POST", "route_id": "TIMEOUT",
+           "approved_fields": ["/case", "/data", "/data/*/text", "/text", "/changed", "/a", "/b"],
+           "redaction_paths": ["/data/*/text", "/data/*"]},
+          {"schema_version": "1.0", "endpoint_id": "AUTHORIZED", "method": "POST", "route_id": "REDIRECT",
+           "approved_fields": ["/case", "/data", "/data/*/text", "/text", "/changed", "/a", "/b"],
+           "redaction_paths": ["/data/*/text", "/data/*"]}
+        ]
+      }
+    },
+    {
+      "version": "example-policy-2",
+      "role": "Deployment example for the standalone gateway",
+      "used_by": "The standalone gateway service (src/exfilscope/api.py reads the file named by EXFILSCOPE_POLICY_FILE), the Docker deployment (compose.yaml mounts it as /inputs/policy.json) and the E0 readiness preparation, which copies it.",
+      "source": "Kept identical in two places: here, and in data/policy.json, which is the file those programs actually read. tests/test_policy_catalogue.py fails if the two ever differ.",
+      "why": "A minimal single-route policy that shows an operator how to configure a real deployment: one authorized collector, one route, the same approved and redaction fields as the lab without the lab's fault-test fields.",
+      "policy": {
+        "schema_version": "1.0",
+        "version": "example-policy-2",
+        "rules": [
+          {"schema_version": "1.0", "endpoint_id": "AUTHORIZED", "method": "POST", "route_id": "COLLECT",
+           "approved_fields": ["/case", "/data", "/data/*/text", "/text"],
+           "redaction_paths": ["/data/*", "/data/*/text"]}
+        ]
+      }
+    },
+    {
+      "version": "research-policy-1",
+      "role": "Frozen research policy (reference copy)",
+      "used_by": "The frozen research experiments: Experiment 1, the diagnostics and the Docker deployment check (D5). Research batches write it to restricted/policy.json and the containers read it from /inputs/policy.json.",
+      "source": "Reference copy. The authoritative definition is POLICY in src/exfilscope/research/cases.py, which the research freezes bind by SHA-256 (deploy/freeze.py) and which is byte-identical to tag research/e1-v2-e908639. tests/test_policy_catalogue.py fails if this copy, cases.POLICY, its recorded hash or the tagged source disagree. Nothing loads the policy from this file.",
+      "why": "The research cases use richer body structures (record details, items, entries, notes), so the research policy approves more fields. /note and /entries are approved but are not redaction paths, so a protected value placed there is blocked.",
+      "policy_sha256": "e58dec0b2e63179f7b2b362261deefd73ddfc50d3ce0f1deb7b4211ddba66aef",
+      "policy": {
+        "schema_version": "1.0",
+        "version": "research-policy-1",
+        "rules": [
+          {"schema_version": "1.0", "endpoint_id": "AUTHORIZED", "method": "POST", "route_id": "COLLECT",
+           "approved_fields": ["/case", "/note", "/status", "/record", "/record/summary", "/record/details",
+                               "/record/details/reference", "/record/details/context", "/items", "/items/*/text",
+                               "/entries", "/entries/*/label"],
+           "redaction_paths": ["/record/details/reference", "/record/details/context", "/items/*", "/items/*/text"]}
+        ]
+      }
+    }
+  ]
+}

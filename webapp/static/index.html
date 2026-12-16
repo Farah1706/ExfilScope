@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExfilScope</title>
+  <meta name="description" content="Did the AI agent actually send what the security gateway permitted?">
+  <link rel="icon" href="static/img/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="static/css/app.css">
+  <script type="module" src="static/js/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#/overview" id="brand-top"></a>
+      <button class="btn small" id="menu" aria-expanded="false" aria-controls="rail">Menu</button>
+    </header>
+    <nav class="rail" id="rail" aria-label="Workspaces">
+      <a class="brand" href="#/overview" id="brand"></a>
+      <div class="nav" id="nav"></div>
+      <div class="rail-foot">
+        <button class="health" id="health" type="button" aria-label="System health">
+          <span class="dot" id="health-dot"></span><span id="health-text">Checking system…</span>
+        </button>
+        <p class="rail-note" id="rail-note">Research prototype. All secrets and documents are fake.</p>
+      </div>
+    </nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div id="drawer-root"></div>
+</body>
+</html>

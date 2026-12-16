@@ -1,0 +1,27 @@
+.venv*/
+.python/
+.bootstrap/
+.uv-cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+artifacts/
+*.sqlite*
+*.db*
+*.pem
+*.key
+*.p12
+*.har
+*.mitm
+dist/
+.idea/
+*.egg-info/
+models/
+
+# Local contributor notes
+AGENTS.md
+
+# The files to hand in (copies; never committed)
+FINAL-SUBMISSION/

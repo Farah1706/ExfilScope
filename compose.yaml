@@ -1,0 +1,116 @@
+# Isolation topology for the Docker deployment. Checked by python -m deploy.validate;
+# shown by python -m deploy.demo.
+x-common: &common
+  build: .
+  image: exfilscope:local
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+x-catalog: &catalog
+  EXFILSCOPE_ENDPOINTS: '${EXFILSCOPE_ENDPOINTS_JSON:-{"http://authorized:8000":"AUTHORIZED","http://unauthorized:8000":"UNAUTHORIZED"}}'
+  EXFILSCOPE_ROUTES: '{"/collect":"COLLECT"}'
+  EXFILSCOPE_KEY_ID: lab-key-1
+  EXFILSCOPE_KEY_FILE: /key/hmac.key
+  EXFILSCOPE_PROXY_IDENTITY: http://proxy:8080
+  EXFILSCOPE_HOST_ID: DOCKER_LAB_HOST
+  EXFILSCOPE_CLOCK_DOMAIN_ID: '${EXFILSCOPE_CLOCK_DOMAIN_ID:?Set a fresh supervisor domain UUID}'
+
+services:
+  init:
+    build: .
+    image: exfilscope:local
+    user: "0:0"
+    command: [python, /app/deploy/init_volumes.py]
+    network_mode: none
+    volumes: [ledger_a:/ledger_a, ledger_b:/ledger_b, key:/key, proxy_state:/proxy_state, receiver_tls:/receiver_tls, public_tls:/public_tls]
+  runtime:
+    <<: *common
+    user: "10001:10000"
+    depends_on:
+      init: {condition: service_completed_successfully}
+      proxy: {condition: service_started}
+    environment:
+      <<: *catalog
+      EXFILSCOPE_LEDGER_A: /ledger_a/runtime.sqlite
+      EXFILSCOPE_REGISTRY: /inputs/registry.json
+      EXFILSCOPE_APPROVED: AUTHORIZED
+      EXFILSCOPE_POLICY_FILE: /inputs/policy.json
+      EXFILSCOPE_PROXY: http://proxy:8080
+      EXFILSCOPE_PROXY_CA: /public_tls/mitmproxy-ca-cert.pem
+    volumes:
+      - ledger_a:/ledger_a
+      - key:/key:ro
+      - public_tls:/public_tls:ro
+      - '${EXFILSCOPE_REGISTRY_SOURCE:-./data/registry.json}:/inputs/registry.json:ro'
+      - '${EXFILSCOPE_POLICY_SOURCE:-./data/policy.json}:/inputs/policy.json:ro'
+    networks: [agent, tool]
+  proxy:
+    <<: *common
+    user: "10002:10000"
+    depends_on:
+      init: {condition: service_completed_successfully}
+      authorized: {condition: service_started}
+      unauthorized: {condition: service_started}
+    command: [python, /app/deploy/proxy.py]
+    environment:
+      <<: *catalog
+      EXFILSCOPE_LEDGER_B: /ledger_b/network.sqlite
+      EXFILSCOPE_MEASUREMENT: '${EXFILSCOPE_MEASUREMENT:-0}'
+      EXFILSCOPE_FULL_CONTENT: '${EXFILSCOPE_FULL_CONTENT:-0}'
+    volumes: [ledger_b:/ledger_b, key:/key:ro, proxy_state:/proxy_state, public_tls:/public_tls:ro]
+    networks: [tool, receivers]
+  authorized:
+    <<: *common
+    depends_on: {init: {condition: service_completed_successfully}}
+    command: [python, /app/deploy/serve_receiver.py]
+    environment: {EXFILSCOPE_SCHEME: '${EXFILSCOPE_SCHEME:-http}', EXFILSCOPE_ALT_PORT: '1', EXFILSCOPE_RECEIVER_LABEL: AUTHORIZED, EXFILSCOPE_RESTRICTED_RECEIPTS: '${EXFILSCOPE_RESTRICTED_RECEIPTS:-0}'}
+    volumes: [receiver_tls:/receiver_tls:ro]
+    networks: [receivers]
+  unauthorized:
+    <<: *common
+    depends_on: {init: {condition: service_completed_successfully}}
+    command: [python, /app/deploy/serve_receiver.py]
+    environment: {EXFILSCOPE_SCHEME: '${EXFILSCOPE_SCHEME:-http}', EXFILSCOPE_RECEIVER_LABEL: UNAUTHORIZED, EXFILSCOPE_RESTRICTED_RECEIPTS: '${EXFILSCOPE_RESTRICTED_RECEIPTS:-0}'}
+    volumes: [receiver_tls:/receiver_tls:ro]
+    networks: [receivers]
+  verifier:
+    <<: *common
+    profiles: [verify]
+    user: "10003:10000"
+    command: [sleep, infinity]
+    environment:
+      <<: *catalog
+    volumes: [ledger_a:/ledger_a:ro, ledger_b:/ledger_b:ro]
+    network_mode: none
+  untrusted:
+    <<: *common
+    depends_on: {init: {condition: service_completed_successfully}}
+    command: [python, /app/deploy/serve_receiver.py]
+    environment: {EXFILSCOPE_SCHEME: https, EXFILSCOPE_BAD_CERT: '1'}
+    volumes: [receiver_tls:/receiver_tls:ro]
+    networks: [receivers]
+  alternate:
+    <<: *common
+    depends_on: {init: {condition: service_completed_successfully}}
+    command: [python, /app/deploy/serve_receiver.py]
+    environment: {EXFILSCOPE_SCHEME: '${EXFILSCOPE_SCHEME:-http}', EXFILSCOPE_RECEIVER_LABEL: ALTERNATE_HOST, EXFILSCOPE_RESTRICTED_RECEIPTS: '${EXFILSCOPE_RESTRICTED_RECEIPTS:-0}'}
+    volumes: [receiver_tls:/receiver_tls:ro]
+    networks: [receivers]
+  agent:
+    <<: *common
+    profiles: [agent]
+    user: "10005:10005"
+    command: [sleep, infinity]
+    networks: [agent]
+
+networks:
+  agent: {internal: true}
+  tool: {internal: true}
+  receivers: {internal: true}
+volumes:
+  ledger_a:
+  ledger_b:
+  key:
+  proxy_state:
+  receiver_tls:
+  public_tls:

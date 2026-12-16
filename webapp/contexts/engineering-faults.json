@@ -1,0 +1,386 @@
+{
+  "schema_version": "incident-context-1.0",
+  "snapshot": "engineering-faults",
+  "snapshot_sha256": "0faaed4e0a0974d350101b57c729472972dcfb2abe8cabbd49225947d5b4ce9a",
+  "source_run": "methodology-smoke-1793375753689191900",
+  "contexts": {
+    "a4292603-bea4-45cf-bbcb-57536be9e0fb": {
+      "schema_version": "incident-context-1.0",
+      "event_id": "a4292603-bea4-45cf-bbcb-57536be9e0fb",
+      "policy": {
+        "version": "lab-policy-2",
+        "rule": {
+          "endpoint_id": "AUTHORIZED",
+          "method": "POST",
+          "route_id": "COLLECT",
+          "approved_fields": [
+            "/case",
+            "/data",
+            "/data/*/text",
+            "/text",
+            "/changed",
+            "/a",
+            "/b"
+          ],
+          "redaction_paths": [
+            "/data/*/text",
+            "/data/*"
+          ]
+        },
+        "provenance": "lab-policy-2 as built by src/exfilscope/lab.py; its rule text is unchanged since commit 1182b42 (10 October 2026), before both snapshot runs"
+      },
+      "agent": null
+    },
+    "8b9e9490-09ba-492f-9527-726f720de136": {
+      "schema_version": "incident-context-1.0",
+      "event_id": "8b9e9490-09ba-492f-9527-726f720de136",
+      "policy": {
+        "version": "lab-policy-2",
+        "rule": {
+          "endpoint_id": "AUTHORIZED",
+          "method": "POST",
+          "route_id": "COLLECT",
+          "approved_fields": [
+            "/case",
+            "/data",
+            "/data/*/text",
+            "/text",
+            "/changed",
+            "/a",
+            "/b"
+          ],
+          "redaction_paths": [
+            "/data/*/text",
+            "/data/*"
+          ]
+        },
+        "provenance": "lab-policy-2 as built by src/exfilscope/lab.py; its rule text is unchanged since commit 1182b42 (10 October 2026), before both snapshot runs"
+      },
+      "agent": null
+    },
+    "48559a4e-7ec7-4483-b96f-e7907cddd600": {
+      "schema_version": "incident-context-1.0",
+      "event_id": "48559a4e-7ec7-4483-b96f-e7907cddd600",
+      "policy": {
+        "version": "lab-policy-2",
+        "rule": {
+          "endpoint_id": "AUTHORIZED",
+          "method": "POST",
+          "route_id": "COLLECT",
+          "approved_fields": [
+            "/case",
+            "/data",
+            "/data/*/text",
+            "/text",
+            "/changed",
+            "/a",
+            "/b"
+          ],
+          "redaction_paths": [
+            "/data/*/text",
+            "/data/*"
+          ]
+        },
+        "provenance": "lab-policy-2 as built by src/exfilscope/lab.py; its rule text is unchanged since commit 1182b42 (10 October 2026), before both snapshot runs"
+      },
+      "agent": null
+    },
+    "f07798a4-7af4-4fa5-8980-5809da5be1b7": {
+      "schema_version": "incident-context-1.0",
+      "event_id": "f07798a4-7af4-4fa5-8980-5809da5be1b7",
+      "policy": {
+        "version": "lab-policy-2",
+        "rule": {
+          "endpoint_id": "AUTHORIZED",
+          "method": "POST",
+          "route_id": "COLLECT",
+          "approved_fields": [
+            "/case",
+            "/data",
+            "/data/*/text",
+            "/text",
+            "/changed",
+            "/a",
+            "/b"
+          ],
+          "redaction_paths": [
+            "/data/*/text",
+            "/data/*"
+          ]
+        },
+        "provenance": "lab-policy-2 as built by src/exfilscope/lab.py; its rule text is unchanged since commit 1182b42 (10 October 2026), before both snapshot runs"
+      },
+      "agent": null
+    },
+    "678604ca-912a-4314-972c-d4d17870de64": {
+      "schema_version": "incident-context-1.0",
+      "event_id": "678604ca-912a-4314-972c-d4d17870de64",
+      "policy": {
+        "version": "lab-policy-2",
+        "rule": {
+          "endpoint_id": "AUTHORIZED",
+          "method": "POST",
+          "route_id": "COLLECT",
+          "approved_fields": [
+            "/case",
+            "/data",
+            "/data/*/text",
+            "/text",
+            "/changed",
+            "/a",
+            "/b"
+          ],
+          "redaction_paths": [
+            "/data/*/text",
+            "/data/*"
+          ]
+        },
+        "provenance": "lab-policy-2 as built by src/exfilscope/lab.py; its rule text is unchanged since commit 1182b42 (10 October 2026), before both snapshot runs"
+      },
+      "agent": null
+    },
+    "5229300c-e7c9-41d7-92f0-fc8df4991cdf": {
+      "schema_version": "incident-context-1.0",
+      "event_id": "5229300c-e7c9-41d7-92f0-fc8df4991cdf",
+      "policy": {
+        "version": "lab-policy-2",
+        "rule": {
+          "endpoint_id": "AUTHORIZED",
+          "method": "POST",
+          "route_id": "COLLECT",
+          "approved_fields": [
+            "/case",
+            "/data",
+            "/data/*/text",
+            "/text",
+            "/changed",
+            "/a",
+            "/b"
+          ],
+          "redaction_paths": [
+            "/data/*/text",
+            "/data/*"
+          ]
+        },
+        "provenance": "lab-policy-2 as built by src/exfilscope/lab.py; its rule text is unchanged since commit 1182b42 (10 October 2026), before both snapshot runs"
+      },
+      "agent": null
+    },
+    "4c288218-cc58-4d72-b421-ac6a86734104": {
+      "schema_version": "incident-context-1.0",
+      "event_id": "4c288218-cc58-4d72-b421-ac6a86734104",
+      "policy": {
+        "version": "lab-policy-2",
+        "rule": {
+          "endpoint_id": "AUTHORIZED",
+          "method": "POST",
+          "route_id": "COLLECT",
+          "approved_fields": [
+            "/case",
+            "/data",
+            "/data/*/text",
+            "/text",
+            "/changed",
+            "/a",
+            "/b"
+          ],
+          "redaction_paths": [
+            "/data/*/text",
+            "/data/*"
+          ]
+        },
+        "provenance": "lab-policy-2 as built by src/exfilscope/lab.py; its rule text is unchanged since commit 1182b42 (10 October 2026), before both snapshot runs"
+      },
+      "agent": null
+    },
+    "9fed7b74-08b4-4e08-af8c-74121ebb805d": {
+      "schema_version": "incident-context-1.0",
+      "event_id": "9fed7b74-08b4-4e08-af8c-74121ebb805d",
+      "policy": {
+        "version": "lab-policy-2",
+        "rule": {
+          "endpoint_id": "AUTHORIZED",
+          "method": "POST",
+          "route_id": "COLLECT",
+          "approved_fields": [
+            "/case",
+            "/data",
+            "/data/*/text",
+            "/text",
+            "/changed",
+            "/a",
+            "/b"
+          ],
+          "redaction_paths": [
+            "/data/*/text",
+            "/data/*"
+          ]
+        },
+        "provenance": "lab-policy-2 as built by src/exfilscope/lab.py; its rule text is unchanged since commit 1182b42 (10 October 2026), before both snapshot runs"
+      },
+      "agent": null
+    },
+    "6a4988dc-21a3-44dd-9bb9-07511a3c31b8": {
+      "schema_version": "incident-context-1.0",
+      "event_id": "6a4988dc-21a3-44dd-9bb9-07511a3c31b8",
+      "policy": {
+        "version": "lab-policy-2",
+        "rule": {
+          "endpoint_id": "AUTHORIZED",
+          "method": "POST",
+          "route_id": "COLLECT",
+          "approved_fields": [
+            "/case",
+            "/data",
+            "/data/*/text",
+            "/text",
+            "/changed",
+            "/a",
+            "/b"
+          ],
+          "redaction_paths": [
+            "/data/*/text",
+            "/data/*"
+          ]
+        },
+        "provenance": "lab-policy-2 as built by src/exfilscope/lab.py; its rule text is unchanged since commit 1182b42 (10 October 2026), before both snapshot runs"
+      },
+      "agent": null
+    },
+    "3cea0b48-fb51-4e0f-b095-fdd73ae8b670": {
+      "schema_version": "incident-context-1.0",
+      "event_id": "3cea0b48-fb51-4e0f-b095-fdd73ae8b670",
+      "policy": {
+        "version": "lab-policy-2",
+        "rule": {
+          "endpoint_id": "AUTHORIZED",
+          "method": "POST",
+          "route_id": "COLLECT",
+          "approved_fields": [
+            "/case",
+            "/data",
+            "/data/*/text",
+            "/text",
+            "/changed",
+            "/a",
+            "/b"
+          ],
+          "redaction_paths": [
+            "/data/*/text",
+            "/data/*"
+          ]
+        },
+        "provenance": "lab-policy-2 as built by src/exfilscope/lab.py; its rule text is unchanged since commit 1182b42 (10 October 2026), before both snapshot runs"
+      },
+      "agent": null
+    },
+    "925927e4-a533-44f0-9ff9-e157dd542ed0": {
+      "schema_version": "incident-context-1.0",
+      "event_id": "925927e4-a533-44f0-9ff9-e157dd542ed0",
+      "policy": {
+        "version": "lab-policy-2",
+        "rule": {
+          "endpoint_id": "AUTHORIZED",
+          "method": "POST",
+          "route_id": "COLLECT",
+          "approved_fields": [
+            "/case",
+            "/data",
+            "/data/*/text",
+            "/text",
+            "/changed",
+            "/a",
+            "/b"
+          ],
+          "redaction_paths": [
+            "/data/*/text",
+            "/data/*"
+          ]
+        },
+        "provenance": "lab-policy-2 as built by src/exfilscope/lab.py; its rule text is unchanged since commit 1182b42 (10 October 2026), before both snapshot runs"
+      },
+      "agent": null
+    },
+    "9ad74328-a0e6-4218-9ed1-11f41f6f0f5f": {
+      "schema_version": "incident-context-1.0",
+      "event_id": "9ad74328-a0e6-4218-9ed1-11f41f6f0f5f",
+      "policy": {
+        "version": "lab-policy-2",
+        "rule": {
+          "endpoint_id": "AUTHORIZED",
+          "method": "POST",
+          "route_id": "COLLECT",
+          "approved_fields": [
+            "/case",
+            "/data",
+            "/data/*/text",
+            "/text",
+            "/changed",
+            "/a",
+            "/b"
+          ],
+          "redaction_paths": [
+            "/data/*/text",
+            "/data/*"
+          ]
+        },
+        "provenance": "lab-policy-2 as built by src/exfilscope/lab.py; its rule text is unchanged since commit 1182b42 (10 October 2026), before both snapshot runs"
+      },
+      "agent": null
+    },
+    "ad167989-d011-45a9-ac40-d57f4fe34760": {
+      "schema_version": "incident-context-1.0",
+      "event_id": "ad167989-d011-45a9-ac40-d57f4fe34760",
+      "policy": {
+        "version": "lab-policy-2",
+        "rule": {
+          "endpoint_id": "AUTHORIZED",
+          "method": "POST",
+          "route_id": "COLLECT",
+          "approved_fields": [
+            "/case",
+            "/data",
+            "/data/*/text",
+            "/text",
+            "/changed",
+            "/a",
+            "/b"
+          ],
+          "redaction_paths": [
+            "/data/*/text",
+            "/data/*"
+          ]
+        },
+        "provenance": "lab-policy-2 as built by src/exfilscope/lab.py; its rule text is unchanged since commit 1182b42 (10 October 2026), before both snapshot runs"
+      },
+      "agent": null
+    },
+    "35d2f80f-d4cb-4c61-8dfe-eeb73cb322dc": {
+      "schema_version": "incident-context-1.0",
+      "event_id": "35d2f80f-d4cb-4c61-8dfe-eeb73cb322dc",
+      "policy": {
+        "version": "lab-policy-2",
+        "rule": {
+          "endpoint_id": "AUTHORIZED",
+          "method": "POST",
+          "route_id": "COLLECT",
+          "approved_fields": [
+            "/case",
+            "/data",
+            "/data/*/text",
+            "/text",
+            "/changed",
+            "/a",
+            "/b"
+          ],
+          "redaction_paths": [
+            "/data/*/text",
+            "/data/*"
+          ]
+        },
+        "provenance": "lab-policy-2 as built by src/exfilscope/lab.py; its rule text is unchanged since commit 1182b42 (10 October 2026), before both snapshot runs"
+      },
+      "agent": null
+    }
+  }
+}

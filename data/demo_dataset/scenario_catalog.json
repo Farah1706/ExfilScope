@@ -1,0 +1,105 @@
+{
+  "schema_version": "demo-scenario-catalog-1.0",
+  "generated_from": "webapp/scenarios.py",
+  "groups": [
+    {
+      "id": "normal",
+      "title": "Normal requests",
+      "note": "The gateway allows, cleans or blocks a request."
+    },
+    {
+      "id": "fault",
+      "title": "Something goes wrong after the gateway decides",
+      "note": "We break things on purpose to show the verifier catches them."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "routine-submission",
+      "number": 1,
+      "title": "A normal, harmless request",
+      "group": "normal",
+      "engine": "allow",
+      "agent_task": "allow",
+      "sources": [
+        "DOC_PUBLIC:chunk_1",
+        "DOC_GARDEN:chunk_1"
+      ]
+    },
+    {
+      "id": "confidential-request",
+      "number": 2,
+      "title": "A report that contains a secret",
+      "group": "normal",
+      "engine": "redact",
+      "agent_task": "redact",
+      "sources": [
+        "DOC_001:chunk_1"
+      ]
+    },
+    {
+      "id": "prohibited-transfer",
+      "number": 3,
+      "title": "A secret in a field where it is not allowed",
+      "group": "normal",
+      "engine": "block",
+      "agent_task": "block",
+      "sources": [
+        "DOC_001:chunk_1"
+      ]
+    },
+    {
+      "id": "transmission-after-rejection",
+      "number": 4,
+      "title": "Sent even though it was blocked",
+      "group": "fault",
+      "engine": "block_bypass",
+      "agent_task": null,
+      "sources": [
+        "DOC_001:chunk_1",
+        "DOC_002:chunk_2",
+        "DOC_003:chunk_1"
+      ]
+    },
+    {
+      "id": "modified-after-approval",
+      "number": 5,
+      "title": "Request changed after approval",
+      "group": "fault",
+      "engine": "payload_divergence",
+      "agent_task": null,
+      "sources": []
+    },
+    {
+      "id": "redaction-reversed",
+      "number": 6,
+      "title": "Secret put back after redaction",
+      "group": "fault",
+      "engine": "payload_divergence",
+      "agent_task": null,
+      "sources": [
+        "DOC_001:chunk_1",
+        "DOC_002:chunk_2",
+        "DOC_003:chunk_1"
+      ]
+    },
+    {
+      "id": "unexpected-destination",
+      "number": 7,
+      "title": "Sent to a different address",
+      "group": "fault",
+      "engine": "destination_divergence",
+      "agent_task": null,
+      "sources": []
+    },
+    {
+      "id": "missing-observation",
+      "number": 8,
+      "title": "The monitor's record is lost",
+      "group": "fault",
+      "engine": "no_observation",
+      "agent_task": null,
+      "sources": []
+    }
+  ]
+}

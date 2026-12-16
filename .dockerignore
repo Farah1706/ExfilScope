@@ -1,0 +1,14 @@
+.venv*
+.python
+.bootstrap
+.uv-cache
+.git
+artifacts
+__pycache__
+.pytest_cache
+.ruff_cache
+*.pem
+*.key
+*.sqlite*
+.env
+models
